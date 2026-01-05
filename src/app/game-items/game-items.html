@@ -1,0 +1,75 @@
+@if(store.loading()) {
+    <div class="container-fluid d-flex justify-content-center align-items-center vh-100">
+        <span class="spinner-border text-light"></span>
+    </div>
+} @else {
+    <div class="container-fluid">
+        <div class="row paginator">
+            <div class="col-md-12 text-end">
+                <app-pagination [currentPage]="store.currentPage()" [totalResults]="store.totalResults()"
+                    (pageChange)="onPageChange($event)">
+                </app-pagination>
+            </div>
+        </div>
+        <div class="row">
+            @for (game of store.games(); track game) {
+                <div class="col-md-3">
+                    <div class="game-card-medium__wrapper">
+                        <div class="game-card-medium">
+                            <div class="game-card-video-preview" style="background-image: url('{{ game.background_image }}');"></div>
+                        </div>
+                        <div class="game-card-medium__info">
+                            <div class="game-card-medium__meta">
+                                <div class="game-card-medium__platforms">
+                                    @for (platform of game.parent_platforms; track platform) {
+                                        @switch (platform.platform.id) {
+                                            @case (1) {
+                                                <div class="platforms__platform platform_pc"></div>
+                                            }
+                                            @case (2) {
+                                                <div class="platforms__platform platform_playstation"></div>
+                                            }
+                                            @case (3) {
+                                                <div class="platforms__platform platform_xbox"></div>
+                                            }
+                                            @case (4) {
+                                                <div class="platforms__platform platform_ios"></div>
+                                            }
+                                            @case (5) {
+                                                <div class="platforms__platform platform_apple"></div>
+                                            }
+                                            @case (6) {
+                                                <div class="platforms__platform platform_linux"></div>
+                                            }
+                                            @case (7) {
+                                                <div class="platforms__platform platform_nintendo"></div>
+                                            }
+                                            @case (8) {
+                                                <div class="platforms__platform platform_android"></div>
+                                            }
+                                        }
+                                    }
+                                </div>
+                                <div class="heading heading_4">
+                                    <a class="game-card-medium__info__name" [routerLink]="['/home/game-detail', game.slug]">
+                                        {{ game.name }}
+                                        <div class="rating rating_emoji rating_recommended game-card-medium__info__rating" title="recommended" role="button" tabindex="0">
+                                            <div class="rating__icon rating__icon_recommended"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="row" class="paginator">
+            <div class="col-md-12 text-end">
+                <app-pagination [currentPage]="store.currentPage()" [totalResults]="store.totalResults()"
+                    (pageChange)="onPageChange($event)">
+                </app-pagination>
+            </div>
+        </div>
+    </div>
+}

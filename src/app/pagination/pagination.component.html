@@ -1,0 +1,11 @@
+<div>
+    <button class="btn btn-outline-light" (click)="previous()" [disabled]="currentPage === 1">
+        Previous
+    </button>
+
+    <span class="page-count-label">Page {{ currentPage }} of {{ totalPages }}</span>
+
+    <button class="btn btn-outline-light" (click)="next()" [disabled]="currentPage === totalPages">
+        Next
+    </button>
+</div>
